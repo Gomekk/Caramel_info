@@ -61,7 +61,23 @@
   .hero .count{margin-top:14px;font-size:12px;color:#ffe4bd}
   .hero .count b{font-size:17px;color:#fff}
 
-  section{max-width:720px;margin:0 auto;padding:0 16px}
+  section{max-width:720px;margin:0 auto;padding:0 16px;scroll-margin-top:64px}
+  /* page jump buttons */
+  .jump{max-width:688px;margin:18px auto 0;display:flex;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  @media (max-width:720px){.jump{margin-left:16px;margin-right:16px}}
+  .jump a{flex:1;position:relative;text-align:center;padding:12px 0 10px;text-decoration:none;color:var(--ink);transition:background .2s}
+  .jump a+a::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:var(--line)}
+  .jump a:active{background:rgba(184,116,42,.08)}
+  .jump b{display:block;font-family:Montserrat,sans-serif;font-weight:600;font-size:10px;letter-spacing:.2em;color:var(--caramel);margin-bottom:3px}
+  .jump span{font-size:13px;letter-spacing:.08em}
+  /* floating shop-list button */
+  .fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:1400;display:flex;align-items:center;gap:6px;
+    padding:11px 16px 11px 13px;border-radius:999px;background:rgba(59,36,18,.88);color:#fff8ec;text-decoration:none;font-size:13px;letter-spacing:.06em;
+    box-shadow:0 6px 18px rgba(40,18,4,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s}
+  .fab.show{opacity:1;transform:none;pointer-events:auto}
+  .fab:active{transform:scale(.95)}
+  .fab svg{width:18px;height:18px}
   h2.sec{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin:26px 0 12px}
   h2.sec .en{font-size:10px;color:var(--caramel);letter-spacing:.28em}
 
@@ -257,7 +273,10 @@
   </div>
 </div>
 
-<section class="reveal">
+<nav class="jump" aria-label="ページ内の移動">
+  <a href="#sec-chart"><b>TASTE CHART</b><span>チャート</span></a><a href="#sec-map"><b>MAP</b><span>地図</span></a><a href="#sec-shops"><b>SHOPS</b><span>お店一覧</span></a>
+</nav>
+<section class="reveal" id="sec-chart">
   <h2 class="sec">味わいチャート <span class="en">TASTE CHART</span></h2>
   <div class="filters" id="filters">
     <button data-f="all">すべて</button>
@@ -280,12 +299,12 @@
   </div>
 </section>
 
-<section class="reveal">
+<section class="reveal" id="sec-map">
   <h2 class="sec">地図 <span class="en">MAP</span></h2>
   <div id="map"></div>
 </section>
 
-<section class="reveal">
+<section class="reveal" id="sec-shops">
   <h2 class="sec">お店 <span class="en">SHOPS</span></h2>
   <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     <input type="search" id="q" placeholder="店名で探す" autocomplete="off" enterkeyhint="search" aria-label="店名で探す"></div>
@@ -298,6 +317,26 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
+<a class="fab" id="fabShops" href="#sec-shops" aria-label="お店一覧へ">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 5h13L20 9.5"/><path d="M4 9.5h16v1a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0z"/><path d="M5.5 12.5V19h13v-6.5"/><path d="M10 19v-4h4v4"/></svg>
+  <span>お店</span>
+</a>
+<script>
+  /* page jumps: smooth scroll, and the floating shop button only while it is useful */
+  (function () {
+    document.querySelectorAll('.jump a, #fabShops').forEach(a => a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      e.preventDefault(); t.classList.add('in'); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    const fab = document.getElementById('fabShops'), hero = document.getElementById('hero'), shopsSec = document.getElementById('sec-shops');
+    const upd = () => {
+      const pastHero = hero.getBoundingClientRect().bottom < 0;
+      const atShops = shopsSec.getBoundingClientRect().top < innerHeight * 0.6;
+      fab.classList.toggle('show', pastHero && !atShops);
+    };
+    addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  })();
+</script>
 <script>
   (function () {
     const tr = document.querySelector(".hero .tr"), hero = document.getElementById("hero");
