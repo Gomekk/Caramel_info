@@ -21,7 +21,7 @@
 //     kind    : 種類（チャートで絞り込むためのタグ）。例：キャラメルラテ／キャラメルマキアート／
 //               チーズケーキ／プリン／パンケーキ など。同じ種類は同じ書き方でそろえる
 //     sweet   : 味わいチャートの横軸  0＝ほろ苦い 〜 10＝甘い（小数OK 例：6.5）
-//     caramel : 味わいチャートの縦軸  0＝さっぱり 〜 10＝濃厚（小数OK）
+//     caramel : 味わいチャートの縦軸  0＝ほんのり 〜 10＝しっかり（小数OK）
 //     instagram : （任意）この商品だけ別の投稿に飛ばしたい時のURL。なければお店の instagram が使われる
 //     tag     : ポップアップの一番上に出す吹き出しのひとこと（なければ ""）
 //   photo     : images フォルダに入れた店舗外観の写真のファイル名（縦長3:4がおすすめ、なければ ""）
@@ -66,6 +66,25 @@ window.SHOPS = [
     ],
     photo: "factory45-shinokubo.jpg",
     instagram: "https://www.instagram.com/p/DgSScQTEywB/",
+    comment: ""
+  }
+  ,
+  {
+    id: "aaliya-shinjuku3",
+    name: "CAFE AALIYA",
+    kana: "かふぇありや",
+    area: "東京・新宿三丁目",
+    areaEn: "SHINJUKU-SANCHOME",
+    areaKana: "しんじゅくさんちょうめ",
+    address: "東京都新宿区新宿3-1-17 ビル山本 B1F",
+    lat: 35.6905,          // おおよその位置
+    lng: 139.7079,
+    date: "2026-11-30",
+    items: [
+      { type: "sweets", name: "フレンチトースト：キャラメルソース", kind: "フレンチトースト", sweet: 9.5, caramel: 1.2, tag: "塩味が効いたキャラメルがアクセント" }
+    ],
+    photo: "aaliya-shinjuku3.jpg",
+    instagram: "https://www.instagram.com/p/DgXX7uVkzkA/",
     comment: ""
   }
 ];
