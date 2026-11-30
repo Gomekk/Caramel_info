@@ -79,15 +79,16 @@
   .fab:active{transform:scale(.95)}
   .fab svg{width:18px;height:18px}
   /* section headings: a small caramel tab with the number, the title on the page, and a hairline to the right */
-  h2.sec{display:flex;align-items:center;gap:14px;margin:34px -16px 16px -16px;font-size:20px;font-weight:600;letter-spacing:.1em;color:var(--ink)}
+  h2.sec{display:flex;align-items:center;gap:12px;white-space:nowrap;margin:34px -16px 16px -16px;font-size:20px;font-weight:600;letter-spacing:.1em;color:var(--ink)}
   h2.sec .no{flex:none;background:#9a5a20;color:#fff8ec;font-family:Montserrat,sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;padding:9px 12px 9px 16px;border-radius:0 3px 3px 0}
-  h2.sec .rule{flex:1;height:1px;background:#d8c2a0;min-width:16px}
+  h2.sec .rule{flex:1;height:1px;background:#d8c2a0;min-width:0}
   h2.sec .en{font-size:10px;color:var(--caramel);letter-spacing:.3em;white-space:nowrap}
 
   /* how to read the two axes */
   .axes{margin:-2px 0 16px;padding:11px 10px;border-left:3px solid var(--caramel);background:rgba(255,250,243,.7);display:grid;grid-template-columns:auto 1fr;gap:9px 10px;align-items:center}
   .axes .ax{display:contents}
-  .axes dt.g{display:flex;align-items:center;justify-content:space-between;gap:4px;width:108px;padding:5px 7px;border-radius:3px;font-size:11px;line-height:1;letter-spacing:.04em;white-space:nowrap}
+  @media (max-width:375px){.axes{padding:10px 6px;column-gap:7px}.axes dt.g{gap:2px;min-width:0;padding:5px 5px}.axes dd{font-size:10px;letter-spacing:0}}
+  .axes dt.g{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:108px;padding:5px 7px;border-radius:3px;font-size:11px;line-height:1;letter-spacing:.04em;white-space:nowrap}
   .axes dt.g em{font-style:normal;font-size:11px;opacity:.75}
   /* one box, coloured like the chart labels at each end */
   .axes .g1{background:linear-gradient(90deg,#4a2810 0%,#7a4a1c 45%,#e3a94f 100%)}
@@ -127,7 +128,7 @@
   #chart .lab text{fill:#fff;font-size:22px;font-family:"Noto Serif JP",serif;letter-spacing:.1em}
   /* label colours follow how caramel is made:
      横軸 = 煮詰め具合  ほろ苦い: 深く焦がした焦げ茶 / 甘い: 軽く煮詰めた明るい琥珀
-     縦軸 = 重さ       濃厚: バターとクリームでとろっと重い赤みのキャラメルソース / さっぱり: ミルクで薄めた淡いクリーム色 */
+     縦軸 = 重さ       しっかり: バターとクリームでとろっと重い赤みのキャラメルソース / ほんのり: ミルクで薄めた淡いクリーム色 */
   #chart .lab.bit rect{fill:#4a2810}
   #chart .lab.sw rect{fill:#e3a94f}
   #chart .lab.sw text{fill:#3b2a1c}
@@ -151,7 +152,8 @@
   #chart .pt.active .halo{opacity:1}
   #chart .glow{fill:#e8a85a;pointer-events:none}
 
-  .zoombar{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+  .zoombar{display:grid;grid-template-columns:58px 1fr 1fr;gap:6px;margin-top:10px}
+  .zoombar button[data-q="all"]{grid-row:span 2}
   .zoombar button{font:inherit;font-size:11px;line-height:1.35;padding:7px 2px;border-radius:4px;
     border:1px solid var(--line);background:var(--cream);color:var(--caramel-dark);cursor:pointer;transition:background .3s,color .3s,transform .15s}
   .zoombar button.on{background:var(--caramel-dark);border-color:var(--caramel-dark);color:#fff}
@@ -302,7 +304,7 @@
       <dd>キャラメルそのものの甘さ</dd>
     </div>
     <div class="ax">
-      <dt class="g g2"><span>さっぱり</span><em>↔</em><span>濃厚</span></dt>
+      <dt class="g g2"><span>ほんのり</span><em>↔</em><span>しっかり</span></dt>
       <dd>一品の中でのキャラメルの存在感</dd>
     </div>
   </dl>
@@ -314,13 +316,13 @@
   <div class="kinds" id="kinds"></div>
   <div class="chart-wrap" id="chartWrap">
     <div class="hlchip" id="hlchip"></div>
-    <svg id="chart" viewBox="0 0 700 700" role="img" aria-label="キャラメルの味わいチャート。横軸は左がほろ苦い・右が甘い、縦軸は下がさっぱり・上が濃厚"></svg>
+    <svg id="chart" viewBox="0 0 700 700" role="img" aria-label="キャラメルの味わいチャート。横軸は左がほろ苦い・右が甘い、縦軸は下がほんのり・上がしっかり"></svg>
     <div class="zoombar" id="zoombar">
       <button data-q="all" class="on">全体</button>
-      <button data-q="tl">ほろ苦い<br>×濃厚</button>
-      <button data-q="tr">甘い<br>×濃厚</button>
-      <button data-q="bl">ほろ苦い<br>×さっぱり</button>
-      <button data-q="br">甘い<br>×さっぱり</button>
+      <button data-q="tl">ほろ苦い<br>×しっかり</button>
+      <button data-q="tr">甘い<br>×しっかり</button>
+      <button data-q="bl">ほろ苦い<br>×ほんのり</button>
+      <button data-q="br">甘い<br>×ほんのり</button>
     </div>
     <div class="legend"><span><i class="d"></i>drink</span><span><i class="s"></i>sweets</span></div>
     <div class="tip" id="tip" role="dialog" aria-live="polite"></div>
@@ -436,7 +438,7 @@
   /* =====================================================
      TASTE CHART
      x: 0 ほろ苦い(左) → 10 甘い(右)
-     y: 0 さっぱり(下) → 10 濃厚(上)
+     y: 0 ほんのり(下) → 10 しっかり(上)
      ===================================================== */
   const SVGNS = "http://www.w3.org/2000/svg";
   const chart = document.getElementById("chart");
@@ -444,10 +446,10 @@
   const SIZE = 700, PAD = 80, INNER = SIZE - PAD * 2;
   const FULL = { x0: 0, x1: 10, y0: 0, y1: 10 };
   const QUADS = {
-    tl: { x0: 0, x1: 5,  y0: 5, y1: 10, name: "ほろ苦い × 濃厚" },
-    tr: { x0: 5, x1: 10, y0: 5, y1: 10, name: "甘い × 濃厚" },
-    bl: { x0: 0, x1: 5,  y0: 0, y1: 5,  name: "ほろ苦い × さっぱり" },
-    br: { x0: 5, x1: 10, y0: 0, y1: 5,  name: "甘い × さっぱり" }
+    tl: { x0: 0, x1: 5,  y0: 5, y1: 10, name: "ほろ苦い × しっかり" },
+    tr: { x0: 5, x1: 10, y0: 5, y1: 10, name: "甘い × しっかり" },
+    bl: { x0: 0, x1: 5,  y0: 0, y1: 5,  name: "ほろ苦い × ほんのり" },
+    br: { x0: 5, x1: 10, y0: 0, y1: 5,  name: "甘い × ほんのり" }
   };
   let cur = { ...FULL };          // the visible range
   let filter = "drink", kindFilter = null, currentItems = [], animId = 0, intro = true;
@@ -530,7 +532,7 @@
     const lop = clamp(1 - z * 1.6, 0, 1);
     if (lop > 0) {
       const mid = SIZE / 2, ls = [
-        label("濃厚", mid, 28, "top", false, lop), label("さっぱり", mid, SIZE - 28, "bottom", false, lop),
+        label("しっかり", mid, 28, "top", false, lop), label("ほんのり", mid, SIZE - 28, "bottom", false, lop),
         label("ほろ苦い", 28, mid, "bit", true, lop), label("甘い", SIZE - 28, mid, "sw", true, lop)];
       if (opts.intro) ls.forEach((g, i) => { g.style.setProperty("--d", .2 + i * .08 + "s"); g.classList.add("a-fade"); });
     }
@@ -544,8 +546,8 @@
       const edge = el("g", { class: "edge", opacity: top * .9 }, chart);
       if (cur.x0 > .05) el("text", { x: PAD + 10, y: SIZE / 2 - 12, "text-anchor": "start" }, edge).textContent = "‹ ほろ苦い";
       if (cur.x1 < 9.95) el("text", { x: SIZE - PAD - 10, y: SIZE / 2 - 12, "text-anchor": "end" }, edge).textContent = "甘い ›";
-      if (cur.y1 < 9.95) el("text", { x: SIZE / 2, y: PAD + 24, "text-anchor": "middle" }, edge).textContent = "˄ 濃厚";
-      if (cur.y0 > .05) el("text", { x: SIZE / 2, y: SIZE - PAD - 12, "text-anchor": "middle" }, edge).textContent = "˅ さっぱり";
+      if (cur.y1 < 9.95) el("text", { x: SIZE / 2, y: PAD + 24, "text-anchor": "middle" }, edge).textContent = "˄ しっかり";
+      if (cur.y0 > .05) el("text", { x: SIZE / 2, y: SIZE - PAD - 12, "text-anchor": "middle" }, edge).textContent = "˅ ほんのり";
     }
 
     drawPoints(opts);
@@ -711,7 +713,7 @@
       <div class="area en">${esc(s.areaEn)}</div>
       <div class="shop">${esc(s.name)}</div>
       <p class="item"><span>${esc(it.type)}</span>${esc(it.name)}</p>
-      <div class="score"><span>甘さ<b>${fmtNum(it.sweet ?? 5)}</b></span><span>濃厚さ<b>${fmtNum(it.caramel ?? 5)}</b></span></div>
+      <div class="score"><span>甘さ<b>${fmtNum(it.sweet ?? 5)}</b></span><span>キャラメル感<b>${fmtNum(it.caramel ?? 5)}</b></span></div>
       <div class="btns">
         <a class="ig${post ? "" : " off"}" ${post ? `href="${esc(post)}" target="_blank" rel="noopener"` : ""}>${post ? "投稿を見る" : "投稿準備中"}</a>
         <a class="mp">地図で確認</a>
@@ -946,8 +948,8 @@
     g.beginPath(); g.moveTo(CX0 + 2, Y(5)); g.lineTo(CX0 + CS - 2, Y(5)); g.stroke();
     arrow(X(5), CY0 - 2, 0, -1); arrow(X(5), CY0 + CS + 2, 0, 1); arrow(CX0 - 2, Y(5), -1, 0); arrow(CX0 + CS + 2, Y(5), 1, 0);
     // axis labels (same colours as the site)
-    axisLabel("濃厚", W / 2, 360, "#9c4f1c", "#fff");
-    axisLabel("さっぱり", W / 2, 1145, "#f1e4cd", "#7a4a1c", false, "#d8c2a0");
+    axisLabel("しっかり", W / 2, 360, "#9c4f1c", "#fff");
+    axisLabel("ほんのり", W / 2, 1145, "#f1e4cd", "#7a4a1c", false, "#d8c2a0");
     axisLabel("ほろ苦い", 154, Y(5), "#4a2810", "#fff", true);
     axisLabel("甘い", 926, Y(5), "#e3a94f", "#3b2a1c", true);
 
