@@ -1,6 +1,6 @@
 {
-  "name": "CARAMEL INFO",
-  "short_name": "CARAMEL INFO",
+  "name": "CARAMEL info",
+  "short_name": "CARAMEL info",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

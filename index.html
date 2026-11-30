@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
-<meta name="apple-mobile-web-app-title" content="CARAMEL INFO">
+<meta name="apple-mobile-web-app-title" content="CARAMEL info">
 <meta property="og:title" content="CARAMEL CHART">
 <meta property="og:description" content="巡ったカフェのキャラメルを、味と場所で記録">
 <meta property="og:image" content="https://gomekk.github.io/Caramel_info/icon-512.png">
@@ -78,8 +78,11 @@
   .fab.show{opacity:1;transform:none;pointer-events:auto}
   .fab:active{transform:scale(.95)}
   .fab svg{width:18px;height:18px}
-  h2.sec{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;margin:26px 0 12px}
-  h2.sec .en{font-size:10px;color:var(--caramel);letter-spacing:.28em}
+  /* section headings: a small caramel tab with the number, the title on the page, and a hairline to the right */
+  h2.sec{display:flex;align-items:center;gap:14px;margin:34px -16px 16px -16px;font-size:20px;font-weight:600;letter-spacing:.1em;color:var(--ink)}
+  h2.sec .no{flex:none;background:#9a5a20;color:#fff8ec;font-family:Montserrat,sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;padding:9px 12px 9px 16px;border-radius:0 3px 3px 0}
+  h2.sec .rule{flex:1;height:1px;background:#d8c2a0;min-width:16px}
+  h2.sec .en{font-size:10px;color:var(--caramel);letter-spacing:.3em;white-space:nowrap}
 
   /* how to read the two axes */
   .axes{margin:-2px 0 16px;padding:11px 10px;border-left:3px solid var(--caramel);background:rgba(255,250,243,.7);display:grid;grid-template-columns:auto 1fr;gap:9px 10px;align-items:center}
@@ -292,7 +295,7 @@
   <a href="#sec-chart"><b>TASTE CHART</b><span>チャート</span></a><a href="#sec-map"><b>MAP</b><span>地図</span></a><a href="#sec-shops"><b>SHOPS</b><span>お店一覧</span></a>
 </nav>
 <section class="reveal" id="sec-chart">
-  <h2 class="sec">味わいチャート <span class="en">TASTE CHART</span></h2>
+  <h2 class="sec"><span class="no">01</span>味わいチャート<span class="en">TASTE CHART</span><span class="rule"></span></h2>
   <dl class="axes">
     <div class="ax">
       <dt class="g g1"><span>ほろ苦い</span><em>↔</em><span>甘い</span></dt>
@@ -325,12 +328,12 @@
 </section>
 
 <section class="reveal" id="sec-map">
-  <h2 class="sec">地図 <span class="en">MAP</span></h2>
+  <h2 class="sec"><span class="no">02</span>地図<span class="en">MAP</span><span class="rule"></span></h2>
   <div id="map"></div>
 </section>
 
 <section class="reveal" id="sec-shops">
-  <h2 class="sec">お店 <span class="en">SHOPS</span></h2>
+  <h2 class="sec"><span class="no">03</span>お店<span class="en">SHOPS</span><span class="rule"></span></h2>
   <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
     <input type="search" id="q" placeholder="店名で探す" autocomplete="off" enterkeyhint="search" aria-label="店名で探す"></div>
   <div class="areas" id="areas"></div>
