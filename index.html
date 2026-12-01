@@ -85,33 +85,24 @@
   h2.sec .en{font-size:10px;color:var(--caramel);letter-spacing:.3em;white-space:nowrap}
 
   /* how to read the two axes */
-  .axes{margin:-2px 0 16px;padding:11px 10px;border-left:3px solid var(--caramel);background:rgba(255,250,243,.7);display:grid;grid-template-columns:auto 1fr;gap:9px 10px;align-items:center}
+  .axes{margin:-2px 0 16px;padding:11px 12px;border-left:3px solid var(--caramel);background:rgba(255,250,243,.7);display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:baseline}
   .axes .ax{display:contents}
-  @media (max-width:375px){.axes{padding:10px 6px;column-gap:7px}.axes dt.g{gap:2px;min-width:0;padding:5px 5px}.axes dd{font-size:10px;letter-spacing:0}}
-  .axes dt.g{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:108px;padding:5px 7px;border-radius:3px;font-size:11px;line-height:1;letter-spacing:.04em;white-space:nowrap}
-  .axes dt.g em{font-style:normal;font-size:11px;opacity:.75}
-  /* one box, coloured like the chart labels at each end */
-  .axes .g1{background:linear-gradient(90deg,#4a2810 0%,#7a4a1c 45%,#e3a94f 100%)}
-  .axes .g1 span:first-child{color:#fff}
-  .axes .g1 span:last-child{color:#3b2a1c}
-  .axes .g1 em{color:#f3dcb4}
-  .axes .g2{background:linear-gradient(90deg,#f1e4cd 0%,#d9a774 55%,#9c4f1c 100%);box-shadow:inset 0 0 0 1px rgba(216,194,160,.6)}
-  .axes .g2 span:first-child{color:#7a4a1c}
-  .axes .g2 span:last-child{color:#fff}
-  .axes .g2 em{color:#fff8ec}
-  .axes dd{margin:0;font-size:11px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:clip}
-  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 0 10px}
+  .axes dt.g{font-size:12px;letter-spacing:.04em;color:var(--caramel-dark);white-space:nowrap}
+  .axes dt.g em{font-style:normal;color:var(--caramel);opacity:.7;margin:0 4px;font-size:11px}
+  .axes dd{margin:0;font-size:11px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:clip;padding-left:10px;border-left:1px solid var(--line)}
+  @media (max-width:400px){.axes{padding:11px 8px;column-gap:8px}.axes dt.g{font-size:11px}.axes dd{font-size:10px;letter-spacing:0;padding-left:8px}}
+  .filters{display:flex;width:max-content;margin:0 auto 12px;padding:3px;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
   .filters button:disabled{opacity:.35;pointer-events:none}
-  .kinds{display:flex;gap:6px;overflow-x:auto;padding:0 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .kinds{display:flex;gap:18px;overflow-x:auto;padding:0 4px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:safe center}
   .kinds::-webkit-scrollbar{display:none}
   .kinds:empty{display:none}
-  .kinds button{flex:none;font:inherit;font-size:12px;padding:5px 12px;border-radius:4px;border:1px solid var(--line);background:var(--paper);color:var(--caramel-dark);cursor:pointer;transition:background .2s,color .2s}
-  .kinds button.on{background:var(--caramel-dark);border-color:var(--caramel-dark);color:#fff}
+  .kinds button{flex:none;font:inherit;font-size:12px;padding:4px 0;border:0;border-bottom:1.5px solid transparent;background:none;color:var(--muted);cursor:pointer;transition:color .2s,border-color .2s}
+  .kinds button.on{color:var(--caramel-dark);border-bottom-color:var(--caramel)}
   .kinds button small{font-family:Montserrat,sans-serif;font-size:10px;opacity:.7;margin-left:4px}
   #chart .empty{fill:var(--muted);font-size:20px;font-family:"Noto Serif JP",serif}
-  .filters button{font:inherit;font-size:13px;padding:7px 16px;border-radius:999px;
-    border:1px solid var(--caramel);background:transparent;color:var(--caramel-dark);cursor:pointer;transition:background .25s,color .25s,transform .15s}
-  .filters button.on{background:var(--caramel);color:#fff}
+  .filters button{font:inherit;font-size:12px;letter-spacing:.06em;padding:6px 16px;border-radius:999px;
+    border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background .25s,color .25s,transform .15s}
+  .filters button.on{background:var(--caramel-dark);color:#fff}
   .filters button:active{transform:scale(.95)}
 
   /* ---------- taste chart ---------- */
@@ -121,8 +112,8 @@
   #chart.dragging{cursor:grabbing}
   #chart .bg{fill:transparent}
   #chart .bg.zoomable{cursor:zoom-in}
-  #chart .axis{stroke:var(--axis);stroke-width:2.5}
-  #chart .grid{stroke:var(--line);stroke-width:1}
+  #chart .axis{stroke:#d9c7ae;stroke-width:1.5}
+  #chart .grid{stroke:#efe4d4;stroke-width:1}
   #chart .grid.half{stroke-dasharray:3 5}
   #chart .tick{fill:var(--muted);font-size:19px;font-family:Montserrat,sans-serif}
   #chart .lab text{fill:#fff;font-size:22px;font-family:"Noto Serif JP",serif;letter-spacing:.1em}
@@ -138,7 +129,7 @@
   #chart .qname{fill:var(--caramel-dark);font-size:26px;font-family:"Noto Serif JP",serif;letter-spacing:.15em}
   #chart .edge text{fill:var(--caramel);font-size:16px;font-family:"Noto Serif JP",serif;opacity:.7;letter-spacing:.06em}
   #chart .pt{cursor:pointer}
-  #chart .pt text.nm{font-size:22px;fill:var(--ink);font-family:"Noto Serif JP",serif}
+  #chart .pt text.nm{font-size:20px;fill:#6b5444;font-family:"Noto Serif JP",serif;letter-spacing:.02em}
   #chart .pt text.sh{font-size:14px;fill:var(--muted);font-family:Montserrat,sans-serif;letter-spacing:.12em}
   #chart .pt .halo{fill:none;stroke:var(--caramel);stroke-width:2.5;opacity:0}
   #chart .pt .lbl{opacity:0;transition:opacity .25s;pointer-events:none}
@@ -152,12 +143,12 @@
   #chart .pt.active .halo{opacity:1}
   #chart .glow{fill:#e8a85a;pointer-events:none}
 
-  .zoombar{display:grid;grid-template-columns:58px 1fr 1fr;gap:6px;margin-top:10px}
-  .zoombar button[data-q="all"]{grid-row:span 2}
-  .zoombar button{font:inherit;font-size:11px;line-height:1.35;padding:7px 2px;border-radius:4px;
-    border:1px solid var(--line);background:var(--cream);color:var(--caramel-dark);cursor:pointer;transition:background .3s,color .3s,transform .15s}
-  .zoombar button.on{background:var(--caramel-dark);border-color:var(--caramel-dark);color:#fff}
-  .zoombar button:active{transform:scale(.95)}
+  .zoombar{display:none}
+  .zoomback{position:absolute;left:12px;top:12px;z-index:3;font:inherit;font-size:11px;letter-spacing:.06em;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,250,243,.92);color:var(--caramel-dark);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+  .zoomback.show{opacity:1;pointer-events:auto}
+  .zoomhint{font-size:10px;color:var(--muted);text-align:center;letter-spacing:.08em;margin:2px 0 0;transition:opacity .3s}
+  .zoomhint.hide{opacity:0}
   .legend{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--muted);padding:10px 0 2px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
   .legend .d{background:var(--caramel-dark)}
@@ -324,6 +315,8 @@
       <button data-q="bl">ほろ苦い<br>×ほんのり</button>
       <button data-q="br">甘い<br>×ほんのり</button>
     </div>
+    <button class="zoomback" id="zoomback" type="button">‹ 全体に戻す</button>
+    <p class="zoomhint" id="zoomhint">気になるエリアをタップすると拡大します</p>
     <div class="legend"><span><i class="d"></i>drink</span><span><i class="s"></i>sweets</span></div>
     <div class="tip" id="tip" role="dialog" aria-live="polite"></div>
   </div>
@@ -467,6 +460,12 @@
     if (parent) parent.appendChild(e);
     return e;
   }
+  // where the four axis words sit, so shop names keep clear of them
+  const AXLAB = [
+    { x0: SIZE / 2 - 64, x1: SIZE / 2 + 64, y0: 4, y1: 52 },
+    { x0: SIZE / 2 - 64, x1: SIZE / 2 + 64, y0: SIZE - 52, y1: SIZE - 4 },
+    { x0: 2, x1: 54, y0: SIZE / 2 - 66, y1: SIZE / 2 + 66 },
+    { x0: SIZE - 54, x1: SIZE - 2, y0: SIZE / 2 - 40, y1: SIZE / 2 + 40 }];
   function label(text, x, y, cls, vertical, op) {
     const g = el("g", { class: "lab " + cls, opacity: op }, chart);
     if (vertical) {
@@ -510,7 +509,8 @@
     for (let v = 0; v <= 10; v += .5) {
       const half = v % 1 !== 0;
       if (half && z < .3) continue;
-      const op = half ? z : 1;
+      const op = half ? z * z : z;      // whole view: no grid at all, just the cross
+      if (op < .02) continue;
       if (v >= cur.x0 - .01 && v <= cur.x1 + .01) el("line", { class: "grid" + (half ? " half" : ""), x1: X(v), y1: PAD, x2: X(v), y2: SIZE - PAD, opacity: op }, plot);
       if (v >= cur.y0 - .01 && v <= cur.y1 + .01) el("line", { class: "grid" + (half ? " half" : ""), x1: PAD, y1: Y(v), x2: SIZE - PAD, y2: Y(v), opacity: op }, plot);
     }
@@ -524,9 +524,9 @@
     // center axes (they slide with the view)
     const axOp = 1;
     if (5 >= cur.x0 && 5 <= cur.x1) el("line", { class: "axis", x1: X(5), y1: PAD - 4 * (1 - z), x2: X(5), y2: SIZE - PAD + 4 * (1 - z), opacity: axOp,
-      "marker-start": z < .5 ? "url(#ar)" : "", "marker-end": z < .5 ? "url(#ar)" : "" }, chart);
+      }, chart);
     if (5 >= cur.y0 && 5 <= cur.y1) el("line", { class: "axis", x1: PAD - 4 * (1 - z), y1: Y(5), x2: SIZE - PAD + 4 * (1 - z), y2: Y(5), opacity: axOp,
-      "marker-start": z < .5 ? "url(#ar)" : "", "marker-end": z < .5 ? "url(#ar)" : "" }, chart);
+      }, chart);
 
     // axis name labels fade out while zooming
     const lop = clamp(1 - z * 1.6, 0, 1);
@@ -587,25 +587,26 @@
 
       const lbl = el("g", { class: "lbl" }, g);
       const t = el("text", { class: "nm", x: cx + 15, y: cy + 7, "text-anchor": "start" }, lbl);
-      t.textContent = it.shop.name;
+      t.textContent = it.shop.short || it.shop.name;   // a long name can have a shorter one for the chart
       // place the name where it overlaps no other name, no point and stays inside the chart:
       // try right/left of the point, then step up/down
       let w = 0; try { w = t.getComputedTextLength(); } catch (e) {}
-      if (!w) w = it.shop.name.length * 11;
-      const H = 32; let lo = 46, hi = SIZE - 46;
+      if (!w) w = (it.shop.short || it.shop.name).length * 11;
+      const H = 28; let lo = 46, hi = SIZE - 46;
       const hits = (x0, y0) => {
         const x1 = x0 + w, y1 = y0 + H;
         if (x0 < lo || x1 > hi || y0 < lo || y1 > hi) return true;
         if (placed.some(b => x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0)) return true;
+        if (zoomLevel() < .5 && AXLAB.some(b => x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0)) return true;
         return pos.some(q => q.x > x0 - 10 && q.x < x1 + 10 && q.y > y0 - 10 && q.y < y1 + 10);
       };
       let best = null;
       if (named) {
         const sides = cx < SIZE / 2 ? [1, -1] : [-1, 1];
         // first keep clear of the side axis tags; if nothing fits, allow the full width
-        outer: for (const mg of [46, 6]) {
+        outer: for (const mg of [6]) {
           lo = mg; hi = SIZE - mg;
-          for (const dy of [0, -34, 34, -68, 68, -102, 102, -136, 136, -170, 170]) {
+          for (const dy of [0, -30, 30, -60, 60, -90, 90, -120, 120, -150, 150]) {
             for (const sd of sides) {
               const x0 = sd > 0 ? cx + 15 : cx - 15 - w, y0 = cy - H / 2 + dy;
               if (!hits(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
@@ -618,12 +619,12 @@
         const sd = cx < SIZE - 300 ? 1 : -1;
         best = { x0: sd > 0 ? cx + 15 : cx - 15 - w, y0: cy - H / 2, sd, dy: 0 };
       }
-      const right = best.sd > 0, ly = best.y0 + H / 2 + 7;
+      const right = best.sd > 0, ly = best.y0 + H / 2 + 6;
       const tx = right ? cx + 15 : cx - 15;
       t.setAttribute("x", tx); t.setAttribute("y", ly); t.setAttribute("text-anchor", right ? "start" : "end");
       // when the name had to move away from its point, a thin line ties it back
-      if (named && Math.abs(best.dy) >= 34) {
-        const ln = el("line", { x1: cx, y1: cy, x2: right ? tx - 4 : tx + 4, y2: ly - 7, stroke: "#cdb89e", "stroke-width": 1.5 }, lbl);
+      if (named && Math.abs(best.dy) >= 30) {
+        const ln = el("line", { x1: cx, y1: cy, x2: right ? tx - 4 : tx + 4, y2: ly - 7, stroke: "#d6c0a3", "stroke-width": 1.2 }, lbl);
         lbl.insertBefore(ln, t);
       }
       el("circle", { cx, cy, r: 30, fill: "transparent" }, g);
@@ -680,7 +681,13 @@
     setButtons(q);
   }
   function setButtons(q) { document.querySelectorAll("#zoombar button").forEach(b => b.classList.toggle("on", b.dataset.q === q)); }
-  function syncButtons() { setButtons(zoomLevel() < .02 ? "all" : (currentQuad() || "")); }
+  function syncButtons() {
+    const whole = zoomLevel() < .02;
+    setButtons(whole ? "all" : (currentQuad() || ""));
+    document.getElementById("zoomback").classList.toggle("show", !whole);
+    document.getElementById("zoomhint").classList.toggle("hide", !whole);
+  }
+  document.getElementById("zoomback").addEventListener("click", () => zoomTo("all"));
   document.getElementById("zoombar").addEventListener("click", e => { const b = e.target.closest("button"); if (b) zoomTo(b.dataset.q); });
 
   /* ---- pan: drag / swipe / wheel while zoomed ---- */
