@@ -87,4 +87,25 @@ window.SHOPS = [
     instagram: "https://www.instagram.com/p/DgXX7uVkzkA/",
     comment: ""
   }
+  ,
+  {
+    id: "caramel-labo-minatomirai",
+    name: "YOKOHAMA CARAMEL LABO",
+    kana: "よこはまきゃらめるらぼ",
+    area: "神奈川・みなとみらい",
+    areaEn: "MINATOMIRAI",
+    areaKana: "みなとみらい",
+    address: "神奈川県横浜市中区新港2-14-1 横浜ハンマーヘッド 2F",
+    lat: 35.4570,          // 横浜ハンマーヘッドのおおよその位置
+    lng: 139.6403,
+    date: "2026-12-01",
+    items: [
+      { type: "sweets", name: "生キャラメルソフト", kind: "ソフトクリーム", sweet: 7.0, caramel: 8.5, tag: "" },
+      { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 5.0, caramel: 5.5, tag: "" },
+      { type: "drink", name: "キャラメルミルク（ICE）", kind: "キャラメルミルク", sweet: 2.5, caramel: 5.5, tag: "" }
+    ],
+    photo: "caramel-labo-minatomirai.jpg",
+    instagram: "https://www.instagram.com/p/DgZ-u4Ck0kO/",
+    comment: ""
+  }
 ];

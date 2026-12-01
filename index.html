@@ -585,17 +585,47 @@
       if (it.type === "sweets") mark = el("rect", { x: cx - 8, y: cy - 8, width: 16, height: 16, rx: 2, fill: "#b8742a", stroke: "#fff", "stroke-width": 1.5 }, g);
       else mark = el("circle", { cx, cy, r: 9, fill: "#7a4a1c", stroke: "#fff", "stroke-width": 1.5 }, g);
 
-      const right = cx < SIZE - 300;
-      let ly = cy + 7;
-      if (named) {
-        while (placed.some(p => Math.abs(p.y - ly) < 32 && Math.abs(p.x - cx) < 240)) ly += 32;
-        placed.push({ x: cx, y: ly });
-      }
-      const tx = right ? cx + 15 : cx - 15, anchor = right ? "start" : "end";
       const lbl = el("g", { class: "lbl" }, g);
-      // when the name had to move down to avoid another one, a thin line ties it back to its point
-      if (named && ly > cy + 30) el("line", { x1: cx, y1: cy, x2: right ? tx - 4 : tx + 4, y2: ly - 7, stroke: "#cdb89e", "stroke-width": 1.5 }, lbl);
-      el("text", { class: "nm", x: tx, y: ly, "text-anchor": anchor }, lbl).textContent = it.shop.name;
+      const t = el("text", { class: "nm", x: cx + 15, y: cy + 7, "text-anchor": "start" }, lbl);
+      t.textContent = it.shop.name;
+      // place the name where it overlaps no other name, no point and stays inside the chart:
+      // try right/left of the point, then step up/down
+      let w = 0; try { w = t.getComputedTextLength(); } catch (e) {}
+      if (!w) w = it.shop.name.length * 11;
+      const H = 32; let lo = 46, hi = SIZE - 46;
+      const hits = (x0, y0) => {
+        const x1 = x0 + w, y1 = y0 + H;
+        if (x0 < lo || x1 > hi || y0 < lo || y1 > hi) return true;
+        if (placed.some(b => x0 < b.x1 && x1 > b.x0 && y0 < b.y1 && y1 > b.y0)) return true;
+        return pos.some(q => q.x > x0 - 10 && q.x < x1 + 10 && q.y > y0 - 10 && q.y < y1 + 10);
+      };
+      let best = null;
+      if (named) {
+        const sides = cx < SIZE / 2 ? [1, -1] : [-1, 1];
+        // first keep clear of the side axis tags; if nothing fits, allow the full width
+        outer: for (const mg of [46, 6]) {
+          lo = mg; hi = SIZE - mg;
+          for (const dy of [0, -34, 34, -68, 68, -102, 102, -136, 136, -170, 170]) {
+            for (const sd of sides) {
+              const x0 = sd > 0 ? cx + 15 : cx - 15 - w, y0 = cy - H / 2 + dy;
+              if (!hits(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
+            }
+          }
+        }
+        if (!best) { const sd = cx < SIZE / 2 ? 1 : -1; best = { x0: sd > 0 ? cx + 15 : cx - 15 - w, y0: cy - H / 2, sd, dy: 0 }; }
+        placed.push({ x0: best.x0, y0: best.y0, x1: best.x0 + w, y1: best.y0 + H });
+      } else {
+        const sd = cx < SIZE - 300 ? 1 : -1;
+        best = { x0: sd > 0 ? cx + 15 : cx - 15 - w, y0: cy - H / 2, sd, dy: 0 };
+      }
+      const right = best.sd > 0, ly = best.y0 + H / 2 + 7;
+      const tx = right ? cx + 15 : cx - 15;
+      t.setAttribute("x", tx); t.setAttribute("y", ly); t.setAttribute("text-anchor", right ? "start" : "end");
+      // when the name had to move away from its point, a thin line ties it back
+      if (named && Math.abs(best.dy) >= 34) {
+        const ln = el("line", { x1: cx, y1: cy, x2: right ? tx - 4 : tx + 4, y2: ly - 7, stroke: "#cdb89e", "stroke-width": 1.5 }, lbl);
+        lbl.insertBefore(ln, t);
+      }
       el("circle", { cx, cy, r: 30, fill: "transparent" }, g);
 
       if (opts.intro) { mark.style.setProperty("--d", .9 + i * .08 + "s"); mark.classList.add("a-pop"); }
@@ -954,23 +984,41 @@
     axisLabel("甘い", 926, Y(5), "#e3a94f", "#3b2a1c", true);
 
 
-    // this shop's items
-    const placed = [];
-    s.items.forEach(it => {
-      const x = X(+it.sweet), y = Y(+it.caramel);
-      mark(it.type, x, y);
+    // this shop's items: draw every mark first, then place each name where it hits no other name or mark
+    const pts = s.items.map(it => ({ it, x: X(+it.sweet), y: Y(+it.caramel) }));
+    pts.forEach(p => mark(p.it.type, p.x, p.y));
+    const boxes = [];
+    const L0 = CX0 - 40, L1 = CX0 + CS + 40;
+    pts.forEach(({ it, x, y }) => {
       g.font = `600 27px ${SERIF}`;
-      const name = it.name;
-      const tw = g.measureText(name).width;
-      const right = x + 28 + tw < CX0 + CS + 60;
-      let ly = y + 11;
-      while (placed.some(p => Math.abs(p - ly) < 46)) ly += 46;
-      placed.push(ly);
+      const name = it.name, tw = g.measureText(name).width, bh = 37;
+      const hit = (x0, y0) => {
+        const x1 = x0 + tw + 12, y1 = y0 + bh;
+        if (x0 < L0 || x1 > L1) return true;
+        if (boxes.some(b => x0 < b.x1 + 4 && x1 > b.x0 - 4 && y0 < b.y1 + 4 && y1 > b.y0 - 4)) return true;
+        return pts.some(q => q.x > x0 - 16 && q.x < x1 + 16 && q.y > y0 - 16 && q.y < y1 + 16);
+      };
+      const sides = x < W / 2 ? [1, -1] : [-1, 1];
+      let best = null;
+      outer: for (const dy of [0, -46, 46, -92, 92, -138, 138]) {
+        for (const sd of sides) {
+          const x0 = sd > 0 ? x + 22 : x - 30 - tw, y0 = y + 11 - 28 + dy;
+          if (!hit(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
+        }
+      }
+      if (!best) best = { x0: x + 22, y0: y - 17, sd: 1, dy: 0 };
+      boxes.push({ x0: best.x0, y0: best.y0, x1: best.x0 + tw + 12, y1: best.y0 + bh });
+      const ly = best.y0 + 28, right = best.sd > 0;
+      if (best.dy) {
+        g.strokeStyle = "#cdb89e"; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(right ? best.x0 : best.x0 + tw + 12, ly - 9); g.stroke();
+        mark(it.type, x, y);
+      }
       // soft backing so the name stays readable over grid lines
       g.fillStyle = "rgba(255,250,243,.85)";
-      roundRect(right ? x + 22 : x - 30 - tw, ly - 28, tw + 12, 37, 6); g.fill();
+      roundRect(best.x0, best.y0, tw + 12, bh, 6); g.fill();
       g.fillStyle = "#3b2a1c"; g.textAlign = right ? "left" : "right";
-      g.fillText(name, right ? x + 28 : x - 24, ly);
+      g.fillText(name, right ? best.x0 + 6 : best.x0 + tw + 6, ly);
     });
 
     // legend
