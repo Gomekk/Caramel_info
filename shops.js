@@ -91,6 +91,7 @@ window.SHOPS = [
   {
     id: "caramel-labo-minatomirai",
     name: "YOKOHAMA CARAMEL LABO",
+    short: "CARAMEL LABO",          // チャート上に出す短い名前（長い店名の時だけ）
     kana: "よこはまきゃらめるらぼ",
     area: "神奈川・みなとみらい",
     areaEn: "MINATOMIRAI",
@@ -106,6 +107,25 @@ window.SHOPS = [
     ],
     photo: "caramel-labo-minatomirai.jpg",
     instagram: "https://www.instagram.com/p/DgZ-u4Ck0kO/",
+    comment: ""
+  }
+  ,
+  {
+    id: "roberts-azabujuban",
+    name: "ROBERTS COFFEE",
+    kana: "ろばーつこーひー",
+    area: "東京・麻布十番",
+    areaEn: "AZABU-JUBAN",
+    areaKana: "あざぶじゅうばん",
+    address: "東京都港区麻布十番2-2-5 フレンシア麻布十番サウス 1F",
+    lat: 35.6555,          // おおよその位置
+    lng: 139.7365,
+    date: "2026-12-01",
+    items: [
+      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 5.2, caramel: 3.5, tag: "" }
+    ],
+    photo: "roberts-azabujuban.jpg",
+    instagram: "https://www.instagram.com/p/DgcTJAdkz6F/",
     comment: ""
   }
 ];
