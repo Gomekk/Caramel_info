@@ -128,4 +128,23 @@ window.SHOPS = [
     instagram: "https://www.instagram.com/p/DgcTJAdkz6F/",
     comment: ""
   }
+  ,
+  {
+    id: "mrhippo-itabashi",
+    name: "MR.HIPPO COFFEE",
+    kana: "みすたーひっぽこーひー",
+    area: "東京・板橋",
+    areaEn: "ITABASHI",
+    areaKana: "いたばし",
+    address: "東京都板橋区板橋1-47-9 グランメゾン新板橋",
+    lat: 35.7478,          // おおよその位置
+    lng: 139.7186,
+    date: "2026-12-03",
+    items: [
+      { type: "drink", name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 8.2, caramel: 7.2, tag: "" }
+    ],
+    photo: "mrhippo-itabashi.jpg",
+    instagram: "https://www.instagram.com/p/DgfMWhHk4qg/",
+    comment: ""
+  }
 ];
