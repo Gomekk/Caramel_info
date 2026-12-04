@@ -45,7 +45,7 @@ window.SHOPS = [
       { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 6.0, caramel: 4.0, tag: "" }
     ],
     photo: "caffice-shinjuku.jpg",
-    instagram: "https://www.instagram.com/p/DgHsWHik03a/",
+    instagram: "https://www.instagram.com/p/DghglFrEsND/",
     comment: ""
   }
   ,
@@ -65,7 +65,7 @@ window.SHOPS = [
       { type: "sweets", name: "キャラメルプリンケーキ",       kind: "プリンケーキ",       sweet: 8.0, caramel: 4.3, tag: "" }
     ],
     photo: "factory45-shinokubo.jpg",
-    instagram: "https://www.instagram.com/p/DgSScQTEywB/",
+    instagram: "https://www.instagram.com/p/DghgyEAEqdY/",
     comment: ""
   }
   ,
@@ -84,7 +84,7 @@ window.SHOPS = [
       { type: "sweets", name: "フレンチトースト：キャラメルソース", kind: "フレンチトースト", sweet: 9.5, caramel: 1.2, tag: "塩味が効いたキャラメルがアクセント" }
     ],
     photo: "aaliya-shinjuku3.jpg",
-    instagram: "https://www.instagram.com/p/DgXX7uVkzkA/",
+    instagram: "https://www.instagram.com/p/Dghg-O2kkUB/",
     comment: ""
   }
   ,
@@ -106,7 +106,7 @@ window.SHOPS = [
       { type: "drink", name: "キャラメルミルク（ICE）", kind: "キャラメルミルク", sweet: 2.5, caramel: 5.5, tag: "" }
     ],
     photo: "caramel-labo-minatomirai.jpg",
-    instagram: "https://www.instagram.com/p/DgZ-u4Ck0kO/",
+    instagram: "https://www.instagram.com/p/DghhMwdEvPp/",
     comment: ""
   }
   ,
@@ -125,7 +125,7 @@ window.SHOPS = [
       { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 5.2, caramel: 3.5, tag: "" }
     ],
     photo: "roberts-azabujuban.jpg",
-    instagram: "https://www.instagram.com/p/DgcTJAdkz6F/",
+    instagram: "https://www.instagram.com/p/DghhUIEkgHG/",
     comment: ""
   }
   ,
@@ -144,7 +144,7 @@ window.SHOPS = [
       { type: "drink", name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 8.2, caramel: 7.2, tag: "" }
     ],
     photo: "mrhippo-itabashi.jpg",
-    instagram: "https://www.instagram.com/p/DgfMWhHk4qg/",
+    instagram: "https://www.instagram.com/p/DghhlCeEn0j/",
     comment: ""
   }
 ];
