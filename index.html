@@ -959,7 +959,9 @@
     g.textBaseline = "alphabetic";
     g.fillStyle = "#b8742a"; g.font = `600 26px ${SANS}`;
     spaced("TASTE CHART", W / 2, 118, 9, "center");
-    g.fillStyle = "#3b2a1c"; g.font = `600 64px ${SERIF}`; g.textAlign = "center";
+    g.fillStyle = "#3b2a1c"; g.textAlign = "center";
+    let tf = 64; g.font = `600 ${tf}px ${SERIF}`;
+    while (g.measureText(s.name).width > W - 120 && tf > 34) { tf -= 2; g.font = `600 ${tf}px ${SERIF}`; }
     g.fillText(s.name, W / 2, 205);
     // area: 新宿 SHINJUKU, centred as one line
     const ar = s.area || areaOfC(s), en = (s.areaEn || "").toUpperCase();   // e.g. 東京・新大久保
@@ -997,35 +999,45 @@
     const boxes = [];
     const L0 = CX0 - 40, L1 = CX0 + CS + 40;
     pts.forEach(({ it, x, y }) => {
-      g.font = `600 27px ${SERIF}`;
-      const name = it.name, tw = g.measureText(name).width, bh = 37;
-      const hit = (x0, y0) => {
-        const x1 = x0 + tw + 12, y1 = y0 + bh;
-        if (x0 < L0 || x1 > L1) return true;
-        if (boxes.some(b => x0 < b.x1 + 4 && x1 > b.x0 - 4 && y0 < b.y1 + 4 && y1 > b.y0 - 4)) return true;
-        return pts.some(q => q.x > x0 - 16 && q.x < x1 + 16 && q.y > y0 - 16 && q.y < y1 + 16);
-      };
-      const sides = x < W / 2 ? [1, -1] : [-1, 1];
-      let best = null;
-      outer: for (const dy of [0, -46, 46, -92, 92, -138, 138]) {
-        for (const sd of sides) {
-          const x0 = sd > 0 ? x + 22 : x - 30 - tw, y0 = y + 11 - 28 + dy;
-          if (!hit(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
+      const name = it.name, bh = 37;
+      let tw = 0, best = null, fs = 27;
+      // try the normal size first; a long name may shrink a little to fit inside the chart
+      for (fs of [27, 24, 21]) {
+        g.font = `600 ${fs}px ${SERIF}`; tw = g.measureText(name).width;
+        const hit = (x0, y0) => {
+          const x1 = x0 + tw + 12, y1 = y0 + bh;
+          if (x0 < L0 || x1 > L1) return true;
+          if (boxes.some(b => x0 < b.x1 + 4 && x1 > b.x0 - 4 && y0 < b.y1 + 4 && y1 > b.y0 - 4)) return true;
+          return pts.some(q => q.x > x0 - 16 && q.x < x1 + 16 && q.y > y0 - 16 && q.y < y1 + 16);
+        };
+        const sides = x < W / 2 ? [1, -1] : [-1, 1];
+        outer: for (const dy of [0, -46, 46, -92, 92, -138, 138]) {
+          for (const sd of sides) {
+            const x0 = sd > 0 ? x + 22 : x - 30 - tw, y0 = y + 11 - 28 + dy;
+            if (!hit(x0, y0)) { best = { x0, y0, sd, dy }; break outer; }
+          }
+          if (dy) {   // or centred above / below the mark
+            const x0 = Math.min(Math.max(x - tw / 2 - 6, L0), L1 - tw - 12), y0 = y + 11 - 28 + dy;
+            if (!hit(x0, y0)) { best = { x0, y0, sd: 0, dy }; break outer; }
+          }
         }
+        if (best) break;
       }
       if (!best) best = { x0: x + 22, y0: y - 17, sd: 1, dy: 0 };
       boxes.push({ x0: best.x0, y0: best.y0, x1: best.x0 + tw + 12, y1: best.y0 + bh });
-      const ly = best.y0 + 28, right = best.sd > 0;
+      const ly = best.y0 + 28, right = best.sd > 0, mid = best.sd === 0;
       if (best.dy) {
         g.strokeStyle = "#cdb89e"; g.lineWidth = 2;
-        g.beginPath(); g.moveTo(x, y); g.lineTo(right ? best.x0 : best.x0 + tw + 12, ly - 9); g.stroke();
+        const ex = mid ? Math.min(Math.max(x, best.x0 + 6), best.x0 + tw + 6) : (right ? best.x0 : best.x0 + tw + 12);
+        const ey = mid ? (best.dy < 0 ? best.y0 + bh : best.y0) : ly - 9;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
         mark(it.type, x, y);
       }
       // soft backing so the name stays readable over grid lines
       g.fillStyle = "rgba(255,250,243,.85)";
       roundRect(best.x0, best.y0, tw + 12, bh, 6); g.fill();
-      g.fillStyle = "#3b2a1c"; g.textAlign = right ? "left" : "right";
-      g.fillText(name, right ? best.x0 + 6 : best.x0 + tw + 6, ly);
+      g.fillStyle = "#3b2a1c"; g.font = `600 ${fs}px ${SERIF}`; g.textAlign = right || mid ? "left" : "right";
+      g.fillText(name, right || mid ? best.x0 + 6 : best.x0 + tw + 6, ly);
     });
 
     // legend
