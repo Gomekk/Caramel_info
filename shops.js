@@ -147,4 +147,26 @@ window.SHOPS = [
     instagram: "https://www.instagram.com/p/DghhlCeEn0j/",
     comment: ""
   }
+  ,
+  {
+    id: "breizh-shinjuku",
+    name: "ブレッツカフェ クレープリー 新宿タカシマヤ店",
+    short: "ブレッツカフェ",          // チャート上に出す短い名前
+    kana: "ぶれっつかふぇくれーぷりーしんじゅくたかしまやてん",
+    area: "東京・新宿",
+    areaEn: "SHINJUKU",
+    areaKana: "しんじゅく",
+    address: "東京都渋谷区千駄ケ谷5-24-2 13F",
+    lat: 35.6874,          // 新宿タカシマヤのおおよその位置
+    lng: 139.7023,
+    date: "2026-12-06",
+    items: [
+      { type: "sweets", name: "キャラメルブールサレ（オレンジ）", kind: "クレープ", sweet: 0.2, caramel: 8.8, tag: "" },
+      { type: "sweets", name: "“食後酒”アイス", kind: "アイス", sweet: 4.8, caramel: 6.4, tag: "" },
+      { type: "drink", name: "ゲランドの塩入りキャラメルリキュール（18%）", kind: "リキュール", sweet: 5.0, caramel: 0.4, tag: "フルーティーな味わい" }
+    ],
+    photo: "",
+    instagram: "",
+    comment: ""
+  }
 ];
