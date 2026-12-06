@@ -165,6 +165,25 @@ window.SHOPS = [
       { type: "sweets", name: "“食後酒”アイス", kind: "アイス", sweet: 4.8, caramel: 6.4, tag: "" },
       { type: "drink", name: "ゲランドの塩入りキャラメルリキュール（18%）", kind: "リキュール", sweet: 5.0, caramel: 0.4, tag: "フルーティーな味わい" }
     ],
+    photo: "breizh-shinjuku.jpg",
+    instagram: "https://www.instagram.com/p/Dgl21IGEoyF/",
+    comment: ""
+  }
+  ,
+  {
+    id: "mimi-hachioji",
+    name: "cafe MiMi",
+    kana: "かふぇみみ",
+    area: "東京・八王子",
+    areaEn: "HACHIOJI",
+    areaKana: "はちおうじ",
+    address: "東京都八王子市新町1-1 ラグゼナ八王子新町 101",
+    lat: 35.6603,          // おおよその位置
+    lng: 139.3462,
+    date: "2026-12-06",
+    items: [
+      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 6.1, caramel: 7.9, tag: "" }
+    ],
     photo: "",
     instagram: "",
     comment: ""
