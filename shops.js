@@ -184,8 +184,8 @@ window.SHOPS = [
     items: [
       { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 6.1, caramel: 7.9, tag: "" }
     ],
-    photo: "",
-    instagram: "",
+    photo: "mimi-hachioji.jpg",
+    instagram: "https://www.instagram.com/p/Dgo-XVskg_6/",
     comment: ""
   }
 ];
