@@ -20,8 +20,8 @@
 //     name    : 商品名
 //     kind    : 種類（チャートで絞り込むためのタグ）。例：キャラメルラテ／キャラメルマキアート／
 //               チーズケーキ／プリン／パンケーキ など。同じ種類は同じ書き方でそろえる
-//     sweet   : 味わいチャートの横軸。中央5が「±0」、5より上は「甘い（値−5）」、5より下は「ほろ苦い（5−値）」
-//               例：甘い3.0 → 8.0／ほろ苦い2.0 → 3.0（小数OK）
+//     sweet   : 味わいチャートの横軸。真ん中が 0、甘いはプラス、ほろ苦いはマイナス（それぞれ最大5）
+//               例：甘い3.0 → 3.0／ほろ苦い2.0 → -2.0／ちょうど真ん中 → 0（小数OK）
 //     caramel : 味わいチャートの縦軸  0＝ほんのり 〜 10＝しっかり（小数OK）
 //     instagram : （任意）この商品だけ別の投稿に飛ばしたい時のURL。なければお店の instagram が使われる
 //     tag     : ポップアップの一番上に出す吹き出しのひとこと（なければ ""）
@@ -43,7 +43,7 @@ window.SHOPS = [
     lng: 139.7036,
     date: "2026-11-23",
     items: [
-      { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 6.0, caramel: 4.0, tag: "" }
+      { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 1.0, caramel: 4.0, tag: "" }
     ],
     photo: "caffice-shinjuku.jpg",
     instagram: "https://www.instagram.com/p/DghglFrEsND/",
@@ -62,8 +62,8 @@ window.SHOPS = [
     lng: 139.7031,
     date: "2026-11-28",
     items: [
-      { type: "drink",  name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 7.0, caramel: 6.0, tag: "" },
-      { type: "sweets", name: "キャラメルプリンケーキ",       kind: "プリンケーキ",       sweet: 8.0, caramel: 4.3, tag: "" }
+      { type: "drink",  name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 2.0, caramel: 6.0, tag: "" },
+      { type: "sweets", name: "キャラメルプリンケーキ",       kind: "プリンケーキ",       sweet: 3.0, caramel: 4.3, tag: "" }
     ],
     photo: "factory45-shinokubo.jpg",
     instagram: "https://www.instagram.com/p/DghgyEAEqdY/",
@@ -82,7 +82,7 @@ window.SHOPS = [
     lng: 139.7079,
     date: "2026-11-30",
     items: [
-      { type: "sweets", name: "フレンチトースト：キャラメルソース", kind: "フレンチトースト", sweet: 9.5, caramel: 1.2, tag: "塩味が効いたキャラメルがアクセント" }
+      { type: "sweets", name: "フレンチトースト：キャラメルソース", kind: "フレンチトースト", sweet: 4.5, caramel: 1.2, tag: "塩味が効いたキャラメルがアクセント" }
     ],
     photo: "aaliya-shinjuku3.jpg",
     instagram: "https://www.instagram.com/p/Dghg-O2kkUB/",
@@ -102,9 +102,9 @@ window.SHOPS = [
     lng: 139.6403,
     date: "2026-12-01",
     items: [
-      { type: "sweets", name: "生キャラメルソフト", kind: "ソフトクリーム", sweet: 7.0, caramel: 8.5, tag: "" },
-      { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 5.0, caramel: 5.5, tag: "" },
-      { type: "drink", name: "キャラメルミルク（ICE）", kind: "キャラメルミルク", sweet: 2.5, caramel: 5.5, tag: "" }
+      { type: "sweets", name: "生キャラメルソフト", kind: "ソフトクリーム", sweet: 2.0, caramel: 8.5, tag: "" },
+      { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 0.0, caramel: 5.5, tag: "" },
+      { type: "drink", name: "キャラメルミルク（ICE）", kind: "キャラメルミルク", sweet: -2.5, caramel: 5.5, tag: "" }
     ],
     photo: "caramel-labo-minatomirai.jpg",
     instagram: "https://www.instagram.com/p/DghhMwdEvPp/",
@@ -123,7 +123,7 @@ window.SHOPS = [
     lng: 139.7365,
     date: "2026-12-01",
     items: [
-      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 5.2, caramel: 3.5, tag: "" }
+      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 0.2, caramel: 3.5, tag: "" }
     ],
     photo: "roberts-azabujuban.jpg",
     instagram: "https://www.instagram.com/p/DghhUIEkgHG/",
@@ -142,7 +142,7 @@ window.SHOPS = [
     lng: 139.7186,
     date: "2026-12-03",
     items: [
-      { type: "drink", name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 8.2, caramel: 7.2, tag: "" }
+      { type: "drink", name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 3.2, caramel: 7.2, tag: "" }
     ],
     photo: "mrhippo-itabashi.jpg",
     instagram: "https://www.instagram.com/p/DghhlCeEn0j/",
@@ -162,9 +162,9 @@ window.SHOPS = [
     lng: 139.7023,
     date: "2026-12-06",
     items: [
-      { type: "sweets", name: "キャラメルブールサレ（オレンジ）", kind: "クレープ", sweet: 0.2, caramel: 8.8, tag: "" },
-      { type: "sweets", name: "“食後酒”アイス", kind: "アイス", sweet: 4.8, caramel: 6.4, tag: "" },
-      { type: "drink", name: "ゲランドの塩入りキャラメルリキュール（18%）", kind: "リキュール", sweet: 5.0, caramel: 0.4, tag: "フルーティーな味わい" }
+      { type: "sweets", name: "キャラメルブールサレ（オレンジ）", kind: "クレープ", sweet: -4.8, caramel: 8.8, tag: "" },
+      { type: "sweets", name: "“食後酒”アイス", kind: "アイス", sweet: -0.2, caramel: 6.4, tag: "" },
+      { type: "drink", name: "ゲランドの塩入りキャラメルリキュール（18%）", kind: "リキュール", sweet: 0.0, caramel: 0.4, tag: "フルーティーな味わい" }
     ],
     photo: "breizh-shinjuku.jpg",
     instagram: "https://www.instagram.com/p/Dgl21IGEoyF/",
@@ -183,10 +183,30 @@ window.SHOPS = [
     lng: 139.3462,
     date: "2026-12-06",
     items: [
-      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 6.1, caramel: 7.9, tag: "" }
+      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 1.1, caramel: 7.9, tag: "" }
     ],
     photo: "mimi-hachioji.jpg",
     instagram: "https://www.instagram.com/p/Dgo-XVskg_6/",
+    comment: ""
+  }
+  ,
+  {
+    id: "newyorkers-ochanomizu",
+    name: "NEW YORKER'S Cafe 駿河台4丁目店",
+    short: "NEW YORKER'S Cafe",
+    kana: "にゅーよーかーずかふぇ するがだいよんちょうめてん",
+    area: "東京・御茶ノ水",
+    areaEn: "OCHANOMIZU",
+    areaKana: "おちゃのみず",
+    address: "東京都千代田区神田駿河台4-1-1 ウエルトンビル",
+    lat: 35.6993,          // おおよその位置
+    lng: 139.7662,
+    date: "2026-12-10",
+    items: [
+      { type: "drink", name: "キャラメルバニラカプチーノ（HOT）", kind: "キャラメルカプチーノ", sweet: 0.6, caramel: 1.5, tag: "" }
+    ],
+    photo: "newyorkers-ochanomizu.jpg",
+    instagram: "https://www.instagram.com/p/DgwrdlwCYB-/",
     comment: ""
   }
 ];

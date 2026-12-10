@@ -420,9 +420,10 @@
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fmtNum = v => (Math.round(Number(v) * 10) / 10).toFixed(1);
-  // 横軸は真ん中が0：左に「ほろ苦い 0〜5」、右に「甘い 0〜5」（データは 0〜10 のまま、5 が真ん中）
+  // 甘さ：データは −5（ほろ苦い5）〜 0 〜 +5（甘い5）。チャート内部では +5 して 0〜10 の座標にする
+  const sweetX = it => 5 + Number(it.sweet ?? 0);
   function sweetLabel(v) {
-    const d = Math.round((Number(v) - 5) * 10) / 10;
+    const d = Math.round(Number(v) * 10) / 10;
     if (d > 0) return `甘い<b>${fmtNum(d)}</b>`;
     if (d < 0) return `ほろ苦い<b>${fmtNum(-d)}</b>`;
     return `甘さ<b>±0</b>`;
@@ -563,11 +564,11 @@
   function drawPoints(opts) {
     const m = .4, zoomed = zoomLevel() > .98;
     const inView = currentItems.filter(it => {
-      const x = Number(it.sweet ?? 5), y = Number(it.caramel ?? 5);
+      const x = sweetX(it), y = Number(it.caramel ?? 5);
       return x >= cur.x0 - m && x <= cur.x1 + m && y >= cur.y0 - m && y <= cur.y1 + m;
     });
     // points that land on (almost) the same spot are spread in a small ring so every one can be tapped
-    const pos = inView.map(it => ({ it, x: X(Number(it.sweet ?? 5)), y: Y(Number(it.caramel ?? 5)) }));
+    const pos = inView.map(it => ({ it, x: X(sweetX(it)), y: Y(Number(it.caramel ?? 5)) }));
     const groups = [];
     pos.forEach(p => {
       const g = groups.find(g => Math.hypot(g.x - p.x, g.y - p.y) < 14);
@@ -757,7 +758,7 @@
       <div class="area en">${esc(s.areaEn)}</div>
       <div class="shop">${esc(s.name)}</div>
       <p class="item"><span>${esc(it.type)}</span>${esc(it.name)}</p>
-      <div class="score"><span>${sweetLabel(it.sweet ?? 5)}</span><span>キャラメル感<b>${fmtNum(it.caramel ?? 5)}</b></span></div>
+      <div class="score"><span>${sweetLabel(it.sweet ?? 0)}</span><span>キャラメル感<b>${fmtNum(it.caramel ?? 5)}</b></span></div>
       <div class="btns">
         <a class="ig${post ? "" : " off"}" ${post ? `href="${esc(post)}" target="_blank" rel="noopener"` : ""}>${post ? "投稿を見る" : "投稿準備中"}</a>
         <a class="mp">地図で確認</a>
@@ -1001,7 +1002,7 @@
 
 
     // this shop's items: draw every mark first, then place each name where it hits no other name or mark
-    const pts = s.items.map(it => ({ it, x: X(+it.sweet), y: Y(+it.caramel) }));
+    const pts = s.items.map(it => ({ it, x: X(sweetX(it)), y: Y(+it.caramel) }));
     pts.forEach(p => mark(p.it.type, p.x, p.y));
     const boxes = [];
     const L0 = CX0 - 40, L1 = CX0 + CS + 40;
