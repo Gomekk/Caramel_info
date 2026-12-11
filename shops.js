@@ -209,4 +209,25 @@ window.SHOPS = [
     instagram: "https://www.instagram.com/p/DgwrdlwCYB-/",
     comment: ""
   }
+  ,
+  {
+    id: "atoz-omotesando",
+    name: "A to Z cafe",
+    short: "A to Z cafe",
+    kana: "えーとぅぜっとかふぇ",
+    area: "東京・表参道",
+    areaEn: "OMOTESANDO",
+    areaKana: "おもてさんどう",
+    address: "東京都港区南青山5-8-3 equboビル 5F",
+    lat: 35.6631,          // おおよその位置
+    lng: 139.7129,
+    date: "2026-12-11",
+    items: [
+      { type: "drink",  name: "キャラメルティー", kind: "キャラメルティー", sweet: 0, caramel: 2.0, tag: "ほんのり香るキャラメル" },
+      { type: "sweets", name: "ベリーとチーズのキャラメルテリーヌ", kind: "キャラメルテリーヌ", sweet: 0.3, caramel: 0.1, tag: "濃厚なめらか、ほろ苦キャラメルのコク" }
+    ],
+    photo: "atoz-omotesando.jpg",
+    instagram: "https://www.instagram.com/p/Dgz_y_sEnS4/",
+    comment: ""
+  }
 ];
