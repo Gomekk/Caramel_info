@@ -227,7 +227,7 @@ window.SHOPS = [
       { type: "sweets", name: "ベリーとチーズのキャラメルテリーヌ", kind: "キャラメルテリーヌ", sweet: 0.3, caramel: 0.1, tag: "濃厚なめらか、ほろ苦キャラメルのコク" }
     ],
     photo: "atoz-omotesando.jpg",
-    instagram: "https://www.instagram.com/p/Dgz_y_sEnS4/",
+    instagram: "https://www.instagram.com/p/Dg1t8_eEkHa/",
     comment: ""
   }
 ];
