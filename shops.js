@@ -229,5 +229,25 @@ window.SHOPS = [
     photo: "atoz-omotesando.jpg",
     instagram: "https://www.instagram.com/p/Dg1t8_eEkHa/",
     comment: ""
+  },
+  {
+    id: "gcha-shibuya",
+    name: "G-CHA&Ba-CHA",
+    short: "G-CHA&Ba-CHA",
+    kana: "じーちゃばーちゃ",
+    area: "東京・渋谷",
+    areaEn: "SHIBUYA",
+    areaKana: "しぶや",
+    address: "東京都渋谷区渋谷1-12-24 707渋谷ビル 1F",
+    lat: 35.6604,          // おおよその位置（宮益坂下・渋谷ボウルの隣）
+    lng: 139.7037,
+    date: "2026-12-14",
+    items: [
+      { type: "drink", name: "塩キャラメル抹茶ラテ(ICE)", kind: "ラテ", sweet: 1.2, caramel: 3.4, tag: "" },
+      { type: "drink", name: "塩キャラメル抹茶ラテ(HOT)", kind: "ラテ", sweet: 2.1, caramel: 1.5, tag: "" }
+    ],
+    photo: "gcha-shibuya.jpg",
+    instagram: "https://www.instagram.com/p/Dg69cjcEjmy/",
+    comment: ""
   }
 ];
