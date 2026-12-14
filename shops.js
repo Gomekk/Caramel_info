@@ -18,7 +18,7 @@
 //   items     : 食べた・飲んだキャラメルのメニュー
 //     type    : "drink"（●）か "sweets"（■）
 //     name    : 商品名
-//     kind    : 種類（チャートで絞り込むためのタグ）。例：キャラメルラテ／キャラメルマキアート／
+//     kind    : 種類（チャートで絞り込むためのタグ）。例：ラテ／マキアート／
 //               チーズケーキ／プリン／パンケーキ など。同じ種類は同じ書き方でそろえる
 //     sweet   : 味わいチャートの横軸。真ん中が 0、甘いはプラス、ほろ苦いはマイナス（それぞれ最大5）
 //               例：甘い3.0 → 3.0／ほろ苦い2.0 → -2.0／ちょうど真ん中 → 0（小数OK）
@@ -43,7 +43,7 @@ window.SHOPS = [
     lng: 139.7036,
     date: "2026-11-23",
     items: [
-      { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 1.0, caramel: 4.0, tag: "" }
+      { type: "drink", name: "キャラメルラテ（ICE）", kind: "ラテ", sweet: 1.0, caramel: 4.0, tag: "" }
     ],
     photo: "caffice-shinjuku.jpg",
     instagram: "https://www.instagram.com/p/DghglFrEsND/",
@@ -62,8 +62,8 @@ window.SHOPS = [
     lng: 139.7031,
     date: "2026-11-28",
     items: [
-      { type: "drink",  name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 2.0, caramel: 6.0, tag: "" },
-      { type: "sweets", name: "キャラメルプリンケーキ",       kind: "プリンケーキ",       sweet: 3.0, caramel: 4.3, tag: "" }
+      { type: "drink",  name: "キャラメルマキアート（HOT）", kind: "マキアート", sweet: 2.0, caramel: 6.0, tag: "" },
+      { type: "sweets", name: "キャラメルプリンケーキ",       kind: "プリン",       sweet: 3.0, caramel: 4.3, tag: "" }
     ],
     photo: "factory45-shinokubo.jpg",
     instagram: "https://www.instagram.com/p/DghgyEAEqdY/",
@@ -103,8 +103,8 @@ window.SHOPS = [
     date: "2026-12-01",
     items: [
       { type: "sweets", name: "生キャラメルソフト", kind: "ソフトクリーム", sweet: 2.0, caramel: 8.5, tag: "" },
-      { type: "drink", name: "キャラメルラテ（ICE）", kind: "キャラメルラテ", sweet: 0.0, caramel: 5.5, tag: "" },
-      { type: "drink", name: "キャラメルミルク（ICE）", kind: "キャラメルミルク", sweet: -2.5, caramel: 5.5, tag: "" }
+      { type: "drink", name: "キャラメルラテ（ICE）", kind: "ラテ", sweet: 0.0, caramel: 5.5, tag: "" },
+      { type: "drink", name: "キャラメルミルク（ICE）", kind: "ミルク", sweet: -2.5, caramel: 5.5, tag: "" }
     ],
     photo: "caramel-labo-minatomirai.jpg",
     instagram: "https://www.instagram.com/p/DghhMwdEvPp/",
@@ -123,7 +123,7 @@ window.SHOPS = [
     lng: 139.7365,
     date: "2026-12-01",
     items: [
-      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 0.2, caramel: 3.5, tag: "" }
+      { type: "drink", name: "キャラメルラテ（HOT）", kind: "ラテ", sweet: 0.2, caramel: 3.5, tag: "" }
     ],
     photo: "roberts-azabujuban.jpg",
     instagram: "https://www.instagram.com/p/DghhUIEkgHG/",
@@ -142,7 +142,7 @@ window.SHOPS = [
     lng: 139.7186,
     date: "2026-12-03",
     items: [
-      { type: "drink", name: "キャラメルマキアート（HOT）", kind: "キャラメルマキアート", sweet: 3.2, caramel: 7.2, tag: "" }
+      { type: "drink", name: "キャラメルマキアート（HOT）", kind: "マキアート", sweet: 3.2, caramel: 7.2, tag: "" }
     ],
     photo: "mrhippo-itabashi.jpg",
     instagram: "https://www.instagram.com/p/DghhlCeEn0j/",
@@ -183,7 +183,7 @@ window.SHOPS = [
     lng: 139.3462,
     date: "2026-12-06",
     items: [
-      { type: "drink", name: "キャラメルラテ（HOT）", kind: "キャラメルラテ", sweet: 1.1, caramel: 7.9, tag: "" }
+      { type: "drink", name: "キャラメルラテ（HOT）", kind: "ラテ", sweet: 1.1, caramel: 7.9, tag: "" }
     ],
     photo: "mimi-hachioji.jpg",
     instagram: "https://www.instagram.com/p/Dgo-XVskg_6/",
@@ -203,7 +203,7 @@ window.SHOPS = [
     lng: 139.7662,
     date: "2026-12-10",
     items: [
-      { type: "drink", name: "キャラメルバニラカプチーノ（HOT）", kind: "キャラメルカプチーノ", sweet: 0.6, caramel: 1.5, tag: "" }
+      { type: "drink", name: "キャラメルバニラカプチーノ（HOT）", kind: "カプチーノ", sweet: 0.6, caramel: 1.5, tag: "" }
     ],
     photo: "newyorkers-ochanomizu.jpg",
     instagram: "https://www.instagram.com/p/DgwrdlwCYB-/",
@@ -223,8 +223,8 @@ window.SHOPS = [
     lng: 139.7129,
     date: "2026-12-11",
     items: [
-      { type: "drink",  name: "キャラメルティー", kind: "キャラメルティー", sweet: 0, caramel: 2.0, tag: "ほんのり香るキャラメル" },
-      { type: "sweets", name: "ベリーとチーズのキャラメルテリーヌ", kind: "キャラメルテリーヌ", sweet: 0.3, caramel: 0.1, tag: "濃厚なめらか、ほろ苦キャラメルのコク" }
+      { type: "drink",  name: "キャラメルティー", kind: "ティー", sweet: 0, caramel: 2.0, tag: "ほんのり香るキャラメル" },
+      { type: "sweets", name: "ベリーとチーズのキャラメルテリーヌ", kind: "テリーヌ", sweet: 0.3, caramel: 0.1, tag: "濃厚なめらか、ほろ苦キャラメルのコク" }
     ],
     photo: "atoz-omotesando.jpg",
     instagram: "https://www.instagram.com/p/Dg1t8_eEkHa/",
