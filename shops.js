@@ -249,5 +249,25 @@ window.SHOPS = [
     photo: "gcha-shibuya.jpg",
     instagram: "https://www.instagram.com/p/Dg69cjcEjmy/",
     comment: ""
+  },
+  {
+    id: "madu-aoyama",
+    name: "カフェ マディ 青山店",
+    short: "カフェ マディ",
+    kana: "かふぇ までぃ あおやまてん",
+    area: "東京・表参道",
+    areaEn: "OMOTESANDO",
+    areaKana: "おもてさんどう",
+    address: "東京都港区南青山5-8-1 1F",
+    lat: 35.6628,          // おおよその位置（表参道駅B1出口から徒歩3分）
+    lng: 139.7143,
+    date: "2026-12-16",
+    items: [
+      { type: "sweets", name: "キャラメルサレ", kind: "クレープ", sweet: -1.8, caramel: 6.2, tag: "キャラメルソース・ナッツ・オレンジコンフィ" },
+      { type: "drink", name: "キャラメルマキアート", kind: "マキアート", sweet: 3.8, caramel: 3.2, tag: "" }
+    ],
+    photo: "madu-aoyama.jpg",
+    instagram: "https://www.instagram.com/p/DhAWPukkn3A/",
+    comment: ""
   }
 ];
