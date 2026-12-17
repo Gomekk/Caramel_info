@@ -61,7 +61,7 @@
   .hero .count{margin-top:14px;font-size:12px;color:#ffe4bd}
   .hero .count b{font-size:17px;color:#fff}
 
-  section{max-width:720px;margin:0 auto;padding:0 16px;scroll-margin-top:64px}
+  section{max-width:720px;margin:0 auto;padding:0 16px;scroll-margin-top:76px}
   /* page jump buttons (cute illustrated cards) */
   .jump{max-width:688px;margin:20px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   @media (max-width:720px){.jump{margin-left:16px;margin-right:16px}}
@@ -79,6 +79,20 @@
   .jump .e{font-family:Montserrat,sans-serif;font-weight:600;font-size:8.5px;letter-spacing:.2em;color:var(--caramel)}
   @media (max-width:380px){.jump .t{font-size:12px}.jump svg{width:68px;height:54px}}
   @media (prefers-reduced-motion:reduce){.jump .bob{animation:none}}
+  /* compact bar that stays at the top once the jump buttons reach it */
+  .jbar{position:fixed;left:0;right:0;top:0;z-index:1450;padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px;
+    background:rgba(247,241,232,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    transform:translateY(-110%);transition:transform .25s ease;visibility:hidden}
+  .jbar.show{transform:none;visibility:visible}
+  .jbar nav{max-width:688px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .jbar a{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;padding:0 6px;background:var(--paper);
+    border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:12.5px;font-weight:600;
+    letter-spacing:.04em;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+  .jbar a svg{width:30px;height:24px;flex:none;overflow:visible}
+  .jbar a.on{background:var(--caramel);border-color:var(--caramel);color:#fff}
+  .jbar a:active{transform:scale(.97)}
+  body.jbar-on .hero .tr{visibility:hidden;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){.jbar{transition:none}}
   /* floating shop-list button */
   .fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:1400;display:flex;align-items:center;gap:6px;
     padding:11px 16px 11px 13px;border-radius:999px;background:rgba(59,36,18,.88);color:#fff8ec;text-decoration:none;font-size:13px;letter-spacing:.06em;
@@ -213,7 +227,7 @@
   .prefhead::after{content:"";flex:1;height:1px;background:var(--line)}
   .areahead{margin:2px 0 -6px;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:baseline;gap:8px}
   .areahead .en{font-size:9px;color:var(--caramel);letter-spacing:.26em}
-  .card{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;scroll-margin-top:20px;
+  .card{display:flex;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px;scroll-margin-top:84px;
     transition:box-shadow .25s,border-color .25s}
   .card.active{border-color:var(--caramel);box-shadow:0 0 0 2px rgba(184,116,42,.25)}
   .card img{width:96px;height:128px;object-fit:cover;border-radius:2px;flex:none;background:var(--line)}
@@ -298,6 +312,13 @@
   <a href="#sec-map"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M6 16l20-7 22 7 24-7v41l-24 7-22-7-20 7z" fill="#eef3df" stroke="#c9d6ad" stroke-width="1.4" stroke-linejoin="round"/><path d="M26 9v41M48 16v41" stroke="#c9d6ad" stroke-width="1.4"/><path d="M8 42c10-2 14-12 24-10s14 12 26 8 10-10 12-10" fill="none" stroke="#fffaf3" stroke-width="4" stroke-linecap="round"/><path d="M10 22c6 4 10 2 14 6" fill="none" stroke="#a9c4e0" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="40" rx="5" ry="1.6" fill="#7a4a1c" opacity=".18"/><g class="bob"><path d="M40 0c-8.5 0-14 6-14 13 0 9.5 14 24 14 24s14-14.5 14-24c0-7-5.5-13-14-13z" fill="#b8742a" stroke="#7a4a1c" stroke-width="1.6"/><ellipse cx="34" cy="7" rx="3" ry="1.8" fill="#fff" opacity=".45"/></g></svg><span class="t">地図で探す</span><span class="e">MAP</span></a>
   <a href="#sec-shops"><svg viewBox="0 0 80 64" aria-hidden="true"><rect x="12" y="20" width="56" height="38" rx="3" fill="#fffaf3" stroke="#7a4a1c" stroke-width="1.6"/><rect x="18" y="32" width="20" height="14" rx="2" fill="#fbeedc" stroke="#7a4a1c" stroke-width="1.4"/><path d="M28 32v14M18 39h20" stroke="#7a4a1c" stroke-width="1.2"/><rect x="45" y="32" width="15" height="26" rx="7.5" fill="#5a3416"/><circle cx="56" cy="46" r="1.2" fill="#e6c08a"/><g class="bob"><path d="M9 20h62l-4-11H13z" fill="#b8742a" stroke="#7a4a1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 9.5l-2 10M31 9.5l-1 10M40 9.5v10M49 9.5l1 10M58 9.5l2 10" stroke="#fbeedc" stroke-width="3"/><path d="M9 20q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0" fill="#d9a25b" stroke="#7a4a1c" stroke-width="1.4" stroke-linejoin="round"/></g><path d="M4 58h72" stroke="#d6c0a2" stroke-width="1.6" stroke-linecap="round"/></svg><span class="t">お店一覧<wbr>から探す</span><span class="e">SHOPS</span></a>
 </nav>
+<div class="jbar" id="jbar" aria-hidden="true">
+  <nav aria-label="ページ内の移動（固定）">
+    <a href="#sec-chart" tabindex="-1"><svg viewBox="0 0 80 64" aria-hidden="true"><rect x="6" y="6" width="60" height="50" rx="8" fill="#fbeedc"/><path d="M36 12v38M12 31h48" stroke="#d6c0a2" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="18" r="3" fill="#5a3416"/><circle cx="24" cy="44" r="3" fill="#d9a25b"/><circle cx="48" cy="20" r="3" fill="#b8742a"/><g><path d="M54 40h18l-2.5 16a3 3 0 0 1-3 2.6h-7a3 3 0 0 1-3-2.6z" fill="#fffaf3" stroke="#7a4a1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M55 44.5h16" stroke="#b8742a" stroke-width="3"/><path d="M71.5 44c4 0 5 3 4 5.5s-4 3-5.5 2.5" fill="none" stroke="#7a4a1c" stroke-width="1.6" stroke-linecap="round"/><path d="M59 36c-1.5-2 1.5-3 0-5M66 36c-1.5-2 1.5-3 0-5" fill="none" stroke="#d6c0a2" stroke-width="1.4" stroke-linecap="round"/></g></svg>チャート</a>
+    <a href="#sec-map" tabindex="-1"><svg viewBox="0 0 80 64" aria-hidden="true"><path d="M6 16l20-7 22 7 24-7v41l-24 7-22-7-20 7z" fill="#eef3df" stroke="#c9d6ad" stroke-width="1.4" stroke-linejoin="round"/><path d="M26 9v41M48 16v41" stroke="#c9d6ad" stroke-width="1.4"/><path d="M8 42c10-2 14-12 24-10s14 12 26 8 10-10 12-10" fill="none" stroke="#fffaf3" stroke-width="4" stroke-linecap="round"/><path d="M10 22c6 4 10 2 14 6" fill="none" stroke="#a9c4e0" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="40" rx="5" ry="1.6" fill="#7a4a1c" opacity=".18"/><g><path d="M40 0c-8.5 0-14 6-14 13 0 9.5 14 24 14 24s14-14.5 14-24c0-7-5.5-13-14-13z" fill="#b8742a" stroke="#7a4a1c" stroke-width="1.6"/><ellipse cx="34" cy="7" rx="3" ry="1.8" fill="#fff" opacity=".45"/></g></svg>地図</a>
+    <a href="#sec-shops" tabindex="-1"><svg viewBox="0 0 80 64" aria-hidden="true"><rect x="12" y="20" width="56" height="38" rx="3" fill="#fffaf3" stroke="#7a4a1c" stroke-width="1.6"/><rect x="18" y="32" width="20" height="14" rx="2" fill="#fbeedc" stroke="#7a4a1c" stroke-width="1.4"/><path d="M28 32v14M18 39h20" stroke="#7a4a1c" stroke-width="1.2"/><rect x="45" y="32" width="15" height="26" rx="7.5" fill="#5a3416"/><circle cx="56" cy="46" r="1.2" fill="#e6c08a"/><g><path d="M9 20h62l-4-11H13z" fill="#b8742a" stroke="#7a4a1c" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 9.5l-2 10M31 9.5l-1 10M40 9.5v10M49 9.5l1 10M58 9.5l2 10" stroke="#fbeedc" stroke-width="3"/><path d="M9 20q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0q4.4 6 8.9 0" fill="#d9a25b" stroke="#7a4a1c" stroke-width="1.4" stroke-linejoin="round"/></g><path d="M4 58h72" stroke="#d6c0a2" stroke-width="1.6" stroke-linecap="round"/></svg>お店一覧</a>
+  </nav>
+</div>
 <section class="reveal" id="sec-chart">
   <h2 class="sec"><span class="no">01</span>味わいチャート<span class="en">TASTE CHART</span><span class="rule"></span></h2>
   <dl class="axes">
@@ -358,7 +379,7 @@
 <script>
   /* page jumps: smooth scroll, and the floating shop button only while it is useful */
   (function () {
-    document.querySelectorAll('.jump a, #fabShops').forEach(a => a.addEventListener('click', e => {
+    document.querySelectorAll('.jump a, .jbar a, #fabShops').forEach(a => a.addEventListener('click', e => {
       const t = document.querySelector(a.getAttribute('href')); if (!t) return;
       e.preventDefault(); t.classList.add('in'); t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }));
@@ -369,6 +390,19 @@
       fab.classList.toggle('show', pastHero && !atShops);
     };
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+    /* keep the three buttons at the top once they scroll up to it */
+    const jump = document.querySelector('.jump'), bar = document.getElementById('jbar');
+    const links = [...bar.querySelectorAll('a')], secs = links.map(a => document.querySelector(a.getAttribute('href')));
+    const updBar = () => {
+      const on = jump.getBoundingClientRect().top <= 0;
+      if (on !== bar.classList.contains('show')) {
+        bar.classList.toggle('show', on); document.body.classList.toggle('jbar-on', on);
+        bar.setAttribute('aria-hidden', on ? 'false' : 'true'); links.forEach(a => a.tabIndex = on ? 0 : -1);
+      }
+      let cur = -1; secs.forEach((sec, i) => { if (sec && sec.getBoundingClientRect().top < innerHeight * 0.4) cur = i; });
+      links.forEach((a, i) => a.classList.toggle('on', i === cur));
+    };
+    addEventListener('scroll', updBar, { passive: true }); addEventListener('resize', updBar); updBar();
   })();
 </script>
 <script>
