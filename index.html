@@ -213,7 +213,7 @@
   .pop p{margin:0;font-size:12px;line-height:1.6}
 
   /* ---------- list ---------- */
-  .list{display:grid;gap:14px;padding-bottom:40px}
+  .list{display:grid;gap:14px;padding-bottom:40px;align-content:start}
   .search{position:relative;margin:0 0 10px;color:var(--muted);scroll-margin-top:84px}
   .search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);pointer-events:none}
   .search input{width:100%;font:inherit;font-size:16px;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
@@ -1238,7 +1238,12 @@
       </article>`;
     });
     document.getElementById("list").innerHTML = html || `<p class="noresult">見つかりませんでした</p>`;
-    document.querySelectorAll(".card").forEach((c, i) => { c.style.setProperty("--d", (i % 6) * .08 + "s"); io.observe(c); });
+    // while searching, show the results at once instead of waiting for the scroll animation
+    const searching = !!document.getElementById("q").value.trim();
+    document.querySelectorAll(".card").forEach((c, i) => {
+      if (searching) { c.style.setProperty("--d", "0s"); c.classList.add("in"); return; }
+      c.style.setProperty("--d", (i % 6) * .08 + "s"); io.observe(c);
+    });
   }
   document.getElementById("areas").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
