@@ -101,6 +101,14 @@
   .fab.show{opacity:1;transform:none;pointer-events:auto}
   .fab:active{transform:scale(.95)}
   .fab svg{width:18px;height:18px}
+  .totop{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:1400;width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;border:1px solid var(--line);background:rgba(255,250,243,.94);color:var(--caramel-dark);cursor:pointer;
+    box-shadow:0 6px 18px rgba(40,18,4,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .3s,transform .3s,bottom .3s}
+  .totop.show{opacity:1;transform:none;pointer-events:auto}
+  .totop:active{transform:scale(.94)}
+  .totop svg{width:20px;height:20px}
+  body.fab-on .totop{bottom:calc(env(safe-area-inset-bottom,0px) + 72px)}
   /* section headings: a small caramel tab with the number, the title on the page, and a hairline to the right */
   h2.sec{display:flex;align-items:center;gap:12px;white-space:nowrap;margin:34px -16px 16px -16px;font-size:20px;font-weight:600;letter-spacing:.1em;color:var(--ink)}
   h2.sec .no{flex:none;background:#9a5a20;color:#fff8ec;font-family:Montserrat,sans-serif;font-weight:600;font-size:12px;letter-spacing:.12em;padding:9px 12px 9px 16px;border-radius:0 3px 3px 0}
@@ -218,6 +226,13 @@
   .search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);pointer-events:none}
   .search input{width:100%;font:inherit;font-size:16px;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
   .search input:focus{border-color:var(--caramel)}
+  .search input{padding-right:44px}
+  .search input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none}
+  .search .qclear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:none;
+    color:var(--muted);display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .search .qclear.show{display:flex}
+  .search .qclear svg{position:static;transform:none;width:18px;height:18px;pointer-events:none}
+  .search .qclear:active{background:rgba(184,116,42,.12)}
   .noresult{text-align:center;font-size:13px;color:var(--muted);padding:20px 0}
   .areas{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
   .areas:empty{display:none}
@@ -362,7 +377,7 @@
 <section class="reveal" id="sec-shops">
   <h2 class="sec"><span class="no">03</span>お店<span class="en">SHOPS</span><span class="rule"></span></h2>
   <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
-    <input type="search" id="q" placeholder="店名で探す" autocomplete="off" enterkeyhint="search" aria-label="店名で探す"></div>
+    <input type="search" id="q" placeholder="店名で探す" autocomplete="off" enterkeyhint="search" aria-label="店名で探す"><button type="button" class="qclear" id="qclear" aria-label="入力を消す"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="var(--line)" stroke="none"/><path d="M9 9l6 6M15 9l-6 6"/></svg></button></div>
   <div class="areas" id="areas"></div>
   <main class="list" id="list"></main>
 </section>
@@ -372,6 +387,7 @@
 </footer>
 
 <div class="toast" id="toast" role="status"></div>
+<button type="button" class="totop" id="toTop" aria-label="ページの上に戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
 <a class="fab" id="fabShops" href="#sec-shops" aria-label="お店一覧へ">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5 5.5 5h13L20 9.5"/><path d="M4 9.5h16v1a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0z"/><path d="M5.5 12.5V19h13v-6.5"/><path d="M10 19v-4h4v4"/></svg>
   <span>お店</span>
@@ -388,7 +404,11 @@
       const pastHero = hero.getBoundingClientRect().bottom < 0;
       const atShops = shopsSec.getBoundingClientRect().top < innerHeight * 0.6;
       fab.classList.toggle('show', pastHero && !atShops);
+      document.body.classList.toggle('fab-on', pastHero && !atShops);
+      toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
     };
+    const toTop = document.getElementById('toTop');
+    toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
     addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
     /* keep the three buttons at the top once they scroll up to it */
     const jump = document.querySelector('.jump'), bar = document.getElementById('jbar');
@@ -1170,7 +1190,11 @@
         if (r.top < 76 || r.bottom > vh - 8) qEl.closest(".search").scrollIntoView({ block: "start", behavior: "smooth" });
       }, 350);
     });
-    qEl.addEventListener("input", () => { hold(); renderList(shops); });
+    const clr = document.getElementById("qclear");
+    const showClr = () => clr.classList.toggle("show", !!qEl.value);
+    qEl.addEventListener("input", () => { hold(); renderList(shops); showClr(); });
+    clr.addEventListener("pointerdown", e => e.preventDefault()); // keep the keyboard open
+    clr.addEventListener("click", () => { qEl.value = ""; renderList(shops); showClr(); qEl.focus(); });
     qEl.addEventListener("blur", release);
   })();
 
