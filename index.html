@@ -214,7 +214,7 @@
 
   /* ---------- list ---------- */
   .list{display:grid;gap:14px;padding-bottom:40px}
-  .search{position:relative;margin:0 0 10px;color:var(--muted)}
+  .search{position:relative;margin:0 0 10px;color:var(--muted);scroll-margin-top:84px}
   .search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);pointer-events:none}
   .search input{width:100%;font:inherit;font-size:16px;padding:10px 12px 10px 36px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
   .search input:focus{border-color:var(--caramel)}
@@ -1157,7 +1157,22 @@
   let areaFilter = "all";
   // search ignores case, full/half width and katakana/hiragana differences
   const norm = t => String(t || "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, "");
-  document.getElementById("q").addEventListener("input", () => renderList(shops));
+  // searching: keep the list's height while typing, so the page does not shrink and push the box out of view
+  (() => {
+    const qEl = document.getElementById("q"), listEl = document.getElementById("list");
+    const hold = () => { if (!listEl.style.minHeight) listEl.style.minHeight = listEl.offsetHeight + "px"; };
+    const release = () => { if (!qEl.value) listEl.style.minHeight = ""; };
+    qEl.addEventListener("focus", () => {
+      hold();
+      // after the keyboard opens, make sure the box sits just under the top bar
+      setTimeout(() => {
+        const r = qEl.getBoundingClientRect(), vh = window.visualViewport ? visualViewport.height : innerHeight;
+        if (r.top < 76 || r.bottom > vh - 8) qEl.closest(".search").scrollIntoView({ block: "start", behavior: "smooth" });
+      }, 350);
+    });
+    qEl.addEventListener("input", () => { hold(); renderList(shops); });
+    qEl.addEventListener("blur", release);
+  })();
 
   // chart: one type at a time (drink by default), optionally narrowed to one kind such as キャラメルラテ or チーズケーキ
   function renderChart() {
