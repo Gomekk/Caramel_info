@@ -269,5 +269,24 @@ window.SHOPS = [
     photo: "madu-aoyama.jpg",
     instagram: "https://www.instagram.com/p/DhAWPukkn3A/",
     comment: ""
+  },
+  {
+    id: "csg-aoyama",
+    name: "CSG BLUE CAFE AOYAMA",
+    short: "CSG BLUE CAFE",
+    kana: "しーえすじー ぶるー かふぇ あおやま",
+    area: "東京・表参道",
+    areaEn: "OMOTESANDO",
+    areaKana: "おもてさんどう",
+    address: "東京都港区南青山5-12-27 WISE512",
+    lat: 35.6616,          // おおよその位置（表参道駅から約400m）
+    lng: 139.7132,
+    date: "2026-12-18",
+    items: [
+      { type: "sweets", name: "焦がしキャラメルのジェラート", kind: "アイス", sweet: -3.6, caramel: 8.8, tag: "甘さの中に、ほろ苦さも感じる奥深い１品" }
+    ],
+    photo: "csg-aoyama.jpg",
+    instagram: "https://www.instagram.com/p/DhFSHWNEtke/",
+    comment: ""
   }
 ];
