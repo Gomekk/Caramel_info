@@ -288,5 +288,25 @@ window.SHOPS = [
     photo: "csg-aoyama.jpg",
     instagram: "https://www.instagram.com/p/DhFSHWNEtke/",
     comment: ""
+  },
+  {
+    id: "balloon-omotesando",
+    name: "BALLOON Smile CREPE",
+    short: "BALLOON Smile CREPE",
+    kana: "ばるーんすまいるくれーぷ",
+    area: "東京・表参道",
+    areaEn: "OMOTESANDO",
+    areaKana: "おもてさんどう",
+    address: "東京都港区南青山5-8-3 equboビル 1F",
+    lat: 35.6631,          // おおよその位置（カフェ マディ青山店の近く）
+    lng: 139.7139,
+    date: "2026-12-20",
+    items: [
+      { type: "sweets", name: "キャラメルバナナクリーム(クレープ)", kind: "クレープ", sweet: 4.0, caramel: 8.2, tag: "" },
+      { type: "drink", name: "キャラメルクラウドラテ(HOT)", kind: "ラテ", sweet: 2.9, caramel: 7.7, tag: "" }
+    ],
+    photo: "balloon-omotesando.jpg",
+    instagram: "https://www.instagram.com/p/DhKQkfyEj20/",
+    comment: ""
   }
 ];
