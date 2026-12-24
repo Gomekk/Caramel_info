@@ -308,5 +308,24 @@ window.SHOPS = [
     photo: "balloon-omotesando.jpg",
     instagram: "https://www.instagram.com/p/DhKQkfyEj20/",
     comment: ""
+  },
+  {
+    id: "crossing-shinjuku",
+    name: "Shinjuku CROSSING cafe&dining",
+    short: "Shinjuku CROSSING",
+    kana: "しんじゅく くろっしんぐ かふぇあんどだいにんぐ",
+    area: "東京・新宿",
+    areaEn: "SHINJUKU",
+    areaKana: "しんじゅく",
+    address: "東京都渋谷区千駄ケ谷5-33-8 South Gate 新宿 1階",
+    lat: 35.6862,          // おおよその位置（新宿駅南口の近く）
+    lng: 139.7010,
+    date: "2026-12-24",
+    items: [
+      { type: "drink", name: "キャラメルラテ(HOT･深煎り)", kind: "ラテ", sweet: -2.1, caramel: 1.2, tag: "" }
+    ],
+    photo: "crossing-shinjuku.jpg",
+    instagram: "https://www.instagram.com/p/DhVA39XEqea/",
+    comment: ""
   }
 ];
