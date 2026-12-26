@@ -327,5 +327,25 @@ window.SHOPS = [
     photo: "crossing-shinjuku.jpg",
     instagram: "https://www.instagram.com/p/DhVA39XEqea/",
     comment: ""
+  },
+  {
+    id: "cafe-caramel-kitakamakura",
+    name: "かふぇ きゃらめる",
+    short: "かふぇ きゃらめる",
+    kana: "かふぇ きゃらめる",
+    area: "神奈川・鎌倉",
+    areaEn: "KAMAKURA",
+    areaKana: "かまくら",
+    address: "神奈川県鎌倉市山ノ内116 フォレスト北鎌倉 102",
+    lat: 35.3372,          // おおよその位置（北鎌倉駅の近く）
+    lng: 139.5466,
+    date: "2026-12-26",
+    items: [
+      { type: "sweets", name: "プレーン [キャラメリゼ](ワッフル)", kind: "ワッフル", sweet: 0.9, caramel: 0.3, tag: "" },
+      { type: "sweets", name: "生クリームキャラメルバナナ(ワッフル)", kind: "ワッフル", sweet: 1.1, caramel: 0.2, tag: "" }
+    ],
+    photo: "cafe-caramel-kitakamakura.jpg",
+    instagram: "https://www.instagram.com/p/DhaMAevkhPR/",
+    comment: ""
   }
 ];
